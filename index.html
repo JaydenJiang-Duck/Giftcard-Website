@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>The Gift Card Breakage</title>
+    <link
+  href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Figtree:wght@100;400&display=swap"
+      rel="stylesheet"
+/>
+    <style>
+      body {
+      background-color: #f5fff5;
+      }
+      p {
+        font-family: "Figtree", Helvetica, sans-serif;
+        color: #2d2f46;
+        font-size: 18px;
+        line-height: 1.5;
+        margin: 24px auto;
+        font-weight: 100;
+        max-width: 65ch;
+      }
+      #name {
+        font-family: "Figtree", Helvetica, sans-serif;
+        color: #6ba793;
+        text-align: center;
+        margin-top: -30px;
+        margin-bottom: 50px;
+        font-size: 20px;
+      }
+      .indent{
+        text-indent: 32px;
+      }
+      .center{
+        text-align: center;
+      }
+      #title {
+        font-family: "Figtree",Helvetica, sans-serif;
+        color: #2d2f46;
+        text-align: center;
+        font-size: 40px;
+        font-weight: 700;
+        padding-top: 60px;
+        margin: 40px;
+
+      }
+      .card-box {
+        background-color: #006241;
+        color: #ffffff;
+        max-width: 450px;
+        margin: 24px auto;
+        padding: 24px;
+        border-radius: 16px;
+        text-align: center;
+        font-family: "Figtree", Helvetica, sans-serif;
+      }
+      #balance {
+        font-size: 30px;
+        font-weight: 700;
+      }
+      .menu {
+        display: flex;
+        justify-content: center;
+        gap: 16px;
+        flex-wrap: wrap;
+        margin: 24px auto;
+        max-width: 800px;
+        
+      }
+      
+      .drinkImage {
+        display: block;
+        width: 200px;
+        height: 100px;
+        object-position: center 20%;
+        object-fit: cover;
+        border-radius: 65px;
+        margin: 0 auto 12px auto;
+      }
+
+      .drinkButton {
+        border-radius: 12px;
+        background-color: #ffffff;
+        border-color:#b7b7b7;
+        padding: 16px 20px;
+        font-family: "Figtree", Helvetica, sans-serif;
+        font-size: 16px;
+        font-weight: 100;
+        cursor: pointer;
+      }
+      .drinkButton:hover {
+      background-color: #edfff2;
+      }
+      
+      .reset{
+        display: flex;
+        justify-content: center;
+        background-color: #6ba793;
+        border-radius: 12px;
+        border-color:#ffffff;
+        padding: 2px 100px;
+        font-family: "Figtree", Helvetica, sans-serif;
+        font-size: 16px;
+        font-weight: 100;
+        color: #ffffff;
+        cursor: pointer;
+        margin: 12px auto 32px auto;
+      }
+      .reset:hover {
+      background-color: #5c8a63;
+      }
+
+      b {
+      font-weight: 700;
+      color: #006241;
+      font-style: italic;
+      }
+
+      .subtitle {
+        font-family: "Figtree",Helvetica, sans-serif;
+        color: #2d2f46;
+        text-align: center;
+        font-size: 30px;
+        font-weight: 700;
+        margin-top: 40px;
+        margin-bottom: -15px;
+      }
+
+      #contacts {
+        background-color: #6ba793;
+        display: block;
+        justify-content: center;
+        text-align: center;
+        width:auto;
+        padding: 10px 0 30px 0;
+        font-family: "Figtree", Helvetica, sans-serif;
+        font-size: 16px;
+        margin: 70px 0 0 0;
+
+      }
+
+      #contacts h2,
+      #contacts p {
+        color: #ffffff;
+      }
+
+
+      
+    </style>
+  </head>
+  <body>
+
+    <script>
+      let balance = 100.00;
+      const cheap = 5.99
+
+      function buy(price,name) {
+        const balanceThing = document.getElementById("balance");
+        const messageThing = document.getElementById("message");
+
+        if (balance >= price) {
+          balance = (balance - price);
+          balanceThing.textContent = "$" + balance.toFixed(2)
+          messageThing.textContent = "Woah, a " + name
+
+          if (balance > 0 && balance < cheap) {
+            messageThing.textContent = 
+            "Uh oh, looks like you still have $" +balance.toFixed(2) +" left... not enough for another drink.";
+          } else if (balance === 0) {
+            messageThing.textContent = "uh this wasn't supposed to happen but congrats! You got it to exactly $0.00 dollars somehow..."
+          }
+        } else {
+          messageThing.textContent = "Not enough money for " + name + "."
+        }
+        
+      }
+      function reset() {
+        balance = 100.00;
+        document.getElementById("balance").textContent = "$100.00";
+        document.getElementById("message").textContent = "";
+      }
+
+    </script>
+
+
+
+    <h1 id="title">How Do Companies Make<br> <b>Money</b> on Giftcards?</h1>
+    <h2 id="name">Jayden Jiang</h2>
+
+    <p class="center">Places like Costco or Sam's Club always seem to be giving free money, 
+      providing discounts on gift cards. But if you technically save money 
+      by getting more money for a discount, how does the store and the company make money?</p>
+
+    <p class="center">It's better to show than to tell.</p>
+
+    <p class="center">Try to use the entirety of the 100 dollars on this Starbucks gift card you've 
+    received for your birthday without your own money</p>
+
+
+    <h2 class="subtitle">Starbucks Breakage</h2>
+    <div class="menu">
+      <button class="drinkButton" onclick="buy(6.99, 'Caffe Mocha')">
+        <img src="mocha.png" alt="Caffe Mocha" class="drinkImage" />
+        <strong>Caffe Mocha</strong>
+        <br>
+        $6.99
+      </button>
+      <button class="drinkButton" onclick="buy(7.99, 'Caramel Frappuccino')">
+        <img src="frap.png" alt="Caramel Frappuccino" class="drinkImage" />
+        <strong>Caramel Frappuccino</strong>
+        <br>
+        $7.99
+      </button>
+      <button class="drinkButton" onclick="buy(5.99, 'Pink Drink')">
+        <img src="pink.png" alt="Pink Drink" class="drinkImage" />
+        <strong>Pink Drink</strong>
+        <br>
+        $5.99
+      </button>
+    </div>
+
+    <div class="card-box">
+      <div>Gift Card Balance</div>
+      <div id="balance">$100.00</div>
+    </div>
+    <button class="reset" onclick="reset()">
+      <div>Reset</div>
+    </button>
+    <p id="message" class="center"></p>
+    
+    <h2 class="subtitle">Okay... So what?</h2>
+    
+    <p class="center">Notice how even though you are trying your hardest to spend all of the 100 
+      dollars you received, there will always be a dollar or two to spare. This means, companies 
+      get a little cha ching, known as <b>breakage</b>.</p>
+
+    <p class="center">Breakage is pure profit. In 2024, Starbucks gained over $200 million dollars 
+      from the unused credit within the gift cards. However, breakage isn't the only reason why companies do giftcards in the 
+      first place. It's your <b>loyalty</b>.</p>
+
+    <p class="center"> Picture this, a more realistic example. You've been given $30 worth of Starbucks for your 
+      Christmas present. The second you walk into the door, you've spent more than just money, but your attention, loyalty, and habits too. To put this in perspective, 
+      "I have to go to Starbucks, else I'm leaving $30 worth of credit to disappear in the back of my mind". The incentive it creates is just another reason to spend more.
+    </p>
+
+    <p class="center"> However, this isn't just in Starbucks, it's everywhere. According to Hospitality Technology, <b>"spent $38 more than the value on their gift card"</b> as well as <b>"and 53% 
+      are likely to visit a store more often as the result of receiving one."</b></p>
+
+    <p class="center">Not only does this explain how the companies with the giftcards make a ton of money, but it also allows storefronts such as Costco and Sam's Club to sell them for a lower cost.
+      Because even if you do save twenty dollars buying $100 dollar DoorDash or Regal giftcards, it doesn't matter whether you will spend the money, the money has already been given to the other companies.</p>
+
+    <h2 class="subtitle">I didn't pay attention...</h2>
+    <p class="center"> Here's a summary for those who need it. This is how the companies and stores use giftcards while making a profit</p>
+    <p class="center"> 1. <b>Breakage</b> - Unused credit within giftcards are pure profit for the company</p>
+    <p class="center"> 2. <b>Incentives</b> - Credit within the giftcard incentivizes people to go out of their way to buy from the store. Not only does it make use of your loyalty, but customers usually pay more in response</p>
+    <p class="center"> 3. <b>Factors</b> - The previous two factors allow places like Costco and Sam's Club to have a discount, which plays more into incentives</p>
+
+    <h2 class="subtitle">End</h2>
+    <p class="center">Thank you for reading! It was fun learning about how companies use giftcards. Just a reminder that I don't hate Starbucks, in fact I love it and was inspired to make this because I got $30 worth of Starbucks gift cards. Thank you!</p>
+    
+    <div id="contacts">
+       <h2 class="subtitle">Contacts</h2>
+      <p class="center">fakegmailname@gmail.com</p>
+
+    </div>
+
+
+
+
+
+
+
+  </body>
+</html>
