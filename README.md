@@ -8,3 +8,4 @@ Well (almost) everything you need to know about the how and why are within this 
 Thank you for reading!
 
 Website Preview:
+<img width="1372" height="746" alt="Screenshot 2026-12-27 at 4 00 19 PM" src="https://github.com/user-attachments/assets/0cd54101-f25e-4c96-b816-460002fa4fe1" />
